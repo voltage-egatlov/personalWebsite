@@ -28,33 +28,37 @@ body {
     .link-animated-underline {
         @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-px after:bottom-[5px] after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
     }
-
-    /* Typography styles */
-    .text-body {
-        @apply text-[1.1vw] text-black leading-relaxed;
-    }
-
-    .text-heading-large {
-        @apply text-[2.5vw] font-medium text-black;
-    }
-
-    .text-heading-medium {
-        @apply text-[1.1vw] font-medium text-black;
-    }
-
-    .text-section-title {
-        @apply text-[1.1vw] tracking-wide text-black/60;
-    }
-
-    .text-subsection-title {
-        @apply text-[0.9vw] text-black/60 tracking-wider uppercase italic;
-    }
-
-    .text-meta {
-        @apply text-[0.95vw] text-black/70;
-    }
-
-    .text-meta-mono {
-        @apply text-[0.95vw] text-black/50 font-mono;
-    }
 }
+
+/*
+ * Typography styles. Declared with @utility (not @layer components) so
+ * responsive variants like md:text-body actually generate in Tailwind v4.
+ */
+@utility text-body {
+    @apply text-[1.1vw] text-black leading-relaxed;
+}
+
+@utility text-heading-large {
+    @apply text-[2.5vw] font-medium text-black;
+}
+
+@utility text-heading-medium {
+    @apply text-[1.1vw] font-medium text-black;
+}
+
+@utility text-section-title {
+    @apply text-[1.1vw] tracking-wide text-black/60;
+}
+
+@utility text-subsection-title {
+    @apply text-[0.9vw] text-black/60 tracking-wider uppercase italic;
+}
+
+@utility text-meta {
+    @apply text-[0.95vw] text-black/70;
+}
+
+@utility text-meta-mono {
+    @apply text-[0.95vw] text-black/50 font-mono;
+}
+

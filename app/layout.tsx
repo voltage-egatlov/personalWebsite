@@ -29,6 +29,9 @@ const garamondClassico = localFont({
 export const metadata: Metadata = {
     title: "tej chhabra",
     description: "tej's personal website",
+    // Stop iOS Safari from turning the phone number into its own blue,
+    // underlined link; the card renders its own styled tel: link.
+    formatDetection: { telephone: false, email: false },
 };
 
 export default function RootLayout({

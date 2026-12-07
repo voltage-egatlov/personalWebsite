@@ -78,7 +78,7 @@ interface BusinessCardProps {
 
     /**
      * Phone number (top right)
-     * @default "617 314 1535"
+     * @default "(617) 314-1535"
      */
     phone?: string;
 
@@ -158,7 +158,7 @@ export default function BusinessCard({
     name = "TEJ CHHABRA",
     subtitle = "Associate Consultant",
     email = "tej.chhabra03@gmail.com",
-    phone = "617 314 1535",
+    phone = "(617) 314-1535",
     company = "Bain & Co.",
     companyUrl = "https://www.bain.com/",
     linkedin = "https://www.linkedin.com/in/tejchhabra",
@@ -255,22 +255,42 @@ export default function BusinessCard({
                         fontSize: `max(14px, ${2.25 * textScaleFactor}cqw)`,
                     }}
                 >
-                    <a
-                        href={`mailto:${email}`}
-                        className="block link-animated-underline"
-                    >
-                        {email}
-                    </a>
-                    <p>{phone}</p>
-                    <a
-                        href={linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block link-animated-underline no-underline"
-                        style={{ textDecoration: "none" }}
-                    >
-                        LinkedIn
-                    </a>
+                    {/*
+                     * Each link is inline-block (not block) so the hover
+                     * underline matches the word's width instead of
+                     * stretching across the whole right-aligned column, and
+                     * textDecoration is off so there's no second, permanent
+                     * browser underline on top of the animated one.
+                     */}
+                    <div>
+                        <a
+                            href={`mailto:${email}`}
+                            className="link-animated-underline"
+                            style={{ textDecoration: "none" }}
+                        >
+                            {email}
+                        </a>
+                    </div>
+                    <div>
+                        <a
+                            href={`tel:+1${phone.replace(/\D/g, "")}`}
+                            className="link-animated-underline"
+                            style={{ textDecoration: "none" }}
+                        >
+                            {phone}
+                        </a>
+                    </div>
+                    <div>
+                        <a
+                            href={linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link-animated-underline"
+                            style={{ textDecoration: "none" }}
+                        >
+                            LinkedIn
+                        </a>
+                    </div>
                 </div>
 
                 {/* Mobile: Navigation links centered at bottom */}

@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { Project, ProjectListItem } from "./types";
+import { parseProjectDate } from "./date";
 
 const PROJECTS_DIR = path.join(process.cwd(), "data/projects");
 
@@ -30,16 +31,21 @@ export function getAllProjects(): ProjectListItem[] {
             const fileContents = fs.readFileSync(fullPath, "utf8");
             const { data } = matter(fileContents);
 
+            // Use the filename as the slug: that's what getProjectBySlug
+            // looks up, so a mismatched frontmatter slug can't produce a
+            // link that 404s.
             return {
                 title: data.title,
-                slug: data.slug || slug,
+                slug,
                 date: data.date,
                 tags: data.tags || [],
                 description: data.description,
             } as ProjectListItem;
         })
         .sort(
-            (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+            (a, b) =>
+                parseProjectDate(b.date).getTime() -
+                parseProjectDate(a.date).getTime(),
         );
 
     return projects;
@@ -49,6 +55,12 @@ export function getAllProjects(): ProjectListItem[] {
  * Get a single project by slug with full content
  */
 export function getProjectBySlug(slug: string): Project | null {
+    // Only accept slugs that match a real file, so a crafted URL like
+    // /projects/..%2F..%2Fsomething can't read outside data/projects.
+    if (!getProjectSlugs().includes(slug)) {
+        return null;
+    }
+
     try {
         const fullPath = path.join(PROJECTS_DIR, `${slug}.md`);
         const fileContents = fs.readFileSync(fullPath, "utf8");
@@ -56,7 +68,7 @@ export function getProjectBySlug(slug: string): Project | null {
 
         return {
             title: data.title,
-            slug: data.slug || slug,
+            slug,
             date: data.date,
             tags: data.tags || [],
             description: data.description,

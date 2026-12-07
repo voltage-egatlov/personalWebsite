@@ -7,6 +7,7 @@ import rehypeRaw from "rehype-raw";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Project } from "@/lib/projects/types";
+import { parseProjectDate } from "@/lib/projects/date";
 
 const PDFViewer = dynamic(() => import("@/components/PDFViewer"), {
     ssr: false,
@@ -33,7 +34,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
     }, []);
 
     // Format date
-    const formattedDate = new Date(project.date).toLocaleDateString("en-US", {
+    const formattedDate = parseProjectDate(project.date).toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -41,44 +42,25 @@ export default function ProjectContent({ project }: ProjectContentProps) {
 
     return (
         <main
-            className={`min-h-screen font-sans relative ${
-                isMobile
-                    ? "bg-[#f4f3ee] py-6 overflow-x-hidden"
-                    : "bg-linear-to-br from-[#F7F5F0] to-[#e8e6e0] py-12"
-            }`}
+            className="min-h-screen font-sans relative bg-[#f4f3ee] py-6 overflow-x-hidden md:bg-linear-to-br md:from-[#F7F5F0] md:to-[#e8e6e0] md:py-12 md:overflow-x-visible"
         >
             {/* Business card - bottom right of page */}
             <Link
                 href="/"
-                className={`fixed bg-linear-to-br from-[#FAF6F0] to-[#F7F5F0] opacity-70 active:opacity-100 transition-opacity duration-300 z-50 shadow-md flex items-center justify-center font-serif text-black ${
-                    isMobile
-                        ? "bottom-4 right-4 text-base"
-                        : "bottom-8 right-8 text-xl"
-                }`}
-                style={
-                    isMobile
-                        ? { width: "80px", height: "46px" }
-                        : { width: "120px", height: "68px" }
-                }
+                className="fixed bg-linear-to-br from-[#FAF6F0] to-[#F7F5F0] opacity-70 active:opacity-100 transition-opacity duration-300 z-50 shadow-md flex items-center justify-center font-serif text-black bottom-4 right-4 md:bottom-8 md:right-8 text-base md:text-xl w-20 h-[46px] md:w-[120px] md:h-[68px]"
                 aria-label="Back to home"
             >
                 TC
             </Link>
 
             <article
-                className={`mx-auto ${
-                    isMobile
-                        ? "w-full px-6"
-                        : "w-[50vw] min-w-[600px] max-w-[800px]"
-                }`}
+                className="mx-auto w-full px-6 md:w-[50vw] md:min-w-[600px] md:max-w-[800px] md:px-0"
             >
                 {/* Breadcrumb */}
                 <nav className="mb-2">
                     <Link
                         href="/projects"
-                        className={`text-black link-animated ${
-                            isMobile ? "text-sm" : "text-[1vw]"
-                        }`}
+                        className={`text-black link-animated text-sm md:text-[1vw]`}
                     >
                         ← Back to Projects
                     </Link>
@@ -87,18 +69,14 @@ export default function ProjectContent({ project }: ProjectContentProps) {
                 {/* Title */}
                 <header className="mb-4">
                     <h1
-                        className={`text-black mb-2 leading-tight ${
-                            isMobile ? "text-3xl" : "text-[3.5vw]"
-                        }`}
+                        className={`text-black mb-2 leading-tight text-3xl md:text-[3.5vw]`}
                     >
                         {project.title}
                     </h1>
 
                     {/* Metadata */}
                     <div
-                        className={`flex flex-wrap items-center gap-3 text-black ${
-                            isMobile ? "text-xs" : "text-[0.9vw]"
-                        }`}
+                        className={`flex flex-wrap items-center gap-3 text-black text-xs md:text-[0.9vw]`}
                     >
                         <time
                             dateTime={project.date}
@@ -120,27 +98,21 @@ export default function ProjectContent({ project }: ProjectContentProps) {
                         components={{
                             h1: ({ children }) => (
                                 <h1
-                                    className={`text-black mt-6 mb-6 leading-tight ${
-                                        isMobile ? "text-2xl" : "text-[2.5vw]"
-                                    }`}
+                                    className={`text-black mt-6 mb-6 leading-tight text-2xl md:text-[2.5vw]`}
                                 >
                                     {children}
                                 </h1>
                             ),
                             h2: ({ children }) => (
                                 <h2
-                                    className={`text-black mt-10 mb-4 leading-tight ${
-                                        isMobile ? "text-xl" : "text-[2vw]"
-                                    }`}
+                                    className={`text-black mt-10 mb-4 leading-tight text-xl md:text-[2vw]`}
                                 >
                                     {children}
                                 </h2>
                             ),
                             h3: ({ children }) => (
                                 <h3
-                                    className={`text-black mt-8 mb-3 leading-tight ${
-                                        isMobile ? "text-lg" : "text-[1.5vw]"
-                                    }`}
+                                    className={`text-black mt-8 mb-3 leading-tight text-lg md:text-[1.5vw]`}
                                 >
                                     {children}
                                 </h3>
@@ -166,11 +138,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
 
                                 return (
                                     <p
-                                        className={`mb-6 ${
-                                            isMobile
-                                                ? "text-base text-black leading-relaxed"
-                                                : "text-body"
-                                        }`}
+                                        className={`mb-6 text-base text-black leading-relaxed md:text-body`}
                                     >
                                         {children}
                                     </p>
@@ -178,22 +146,14 @@ export default function ProjectContent({ project }: ProjectContentProps) {
                             },
                             ul: ({ children }) => (
                                 <ul
-                                    className={`mb-6 ml-6 list-disc space-y-2 ${
-                                        isMobile
-                                            ? "text-base text-black leading-relaxed"
-                                            : "text-body"
-                                    }`}
+                                    className={`mb-6 ml-6 list-disc space-y-2 text-base text-black leading-relaxed md:text-body`}
                                 >
                                     {children}
                                 </ul>
                             ),
                             ol: ({ children }) => (
                                 <ol
-                                    className={`mb-6 ml-6 list-decimal space-y-2 ${
-                                        isMobile
-                                            ? "text-base text-black leading-relaxed"
-                                            : "text-body"
-                                    }`}
+                                    className={`mb-6 ml-6 list-decimal space-y-2 text-base text-black leading-relaxed md:text-body`}
                                 >
                                     {children}
                                 </ol>
@@ -225,29 +185,21 @@ export default function ProjectContent({ project }: ProjectContentProps) {
                             ),
                             code: ({ children }) => (
                                 <code
-                                    className={`bg-black/10 px-2 py-1 rounded font-mono text-black ${
-                                        isMobile ? "text-sm" : "text-[0.95vw]"
-                                    }`}
+                                    className={`bg-black/10 px-2 py-1 rounded font-mono text-black text-sm md:text-[0.95vw]`}
                                 >
                                     {children}
                                 </code>
                             ),
                             pre: ({ children }) => (
                                 <pre
-                                    className={`bg-black/10 p-4 rounded overflow-x-auto mb-6 font-mono ${
-                                        isMobile ? "text-sm" : "text-[0.9vw]"
-                                    }`}
+                                    className={`bg-black/10 p-4 rounded overflow-x-auto mb-6 font-mono text-sm md:text-[0.9vw]`}
                                 >
                                     {children}
                                 </pre>
                             ),
                             blockquote: ({ children }) => (
                                 <blockquote
-                                    className={`border-l-2 border-black/30 pl-6 my-8 italic ${
-                                        isMobile
-                                            ? "text-base text-black"
-                                            : "text-body"
-                                    }`}
+                                    className={`border-l-2 border-black/30 pl-6 my-8 italic text-base text-black md:text-body`}
                                 >
                                     {children}
                                 </blockquote>

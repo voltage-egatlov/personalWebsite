@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ProjectListItem as ProjectListItemType } from "@/lib/projects/types";
+import { parseProjectDate } from "@/lib/projects/date";
 
 interface ProjectListItemMobileProps {
     project: ProjectListItemType;
@@ -11,7 +12,7 @@ export default function ProjectListItemMobile({
     project,
 }: ProjectListItemMobileProps) {
     // Format date to just show year
-    const year = new Date(project.date).getFullYear();
+    const year = parseProjectDate(project.date).getFullYear();
 
     return (
         <Link

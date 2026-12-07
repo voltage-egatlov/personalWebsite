@@ -1,7 +1,7 @@
 ---
 title: "7eSynth - Browser Synthesizer"
 slug: "7esynth"
-date: "2022-9-20"
+date: "2022-09-20"
 tags: ["Coding"]
 description: "A browser-based musical synthesizer built with React and the Web Audio API"
 ---
