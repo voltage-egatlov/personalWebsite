@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 .agent-logbook.md
 .agent-logbook.lock
+
+# Claude Code machine-local state (was only in .git/info/exclude, which does not clone)
+.claude/worktrees/
+.claude/settings.local.json
+.claude/session-state.md
+.claude/scheduled_tasks.lock
