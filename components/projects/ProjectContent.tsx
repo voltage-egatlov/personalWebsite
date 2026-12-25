@@ -79,6 +79,11 @@ export default function ProjectContent({
                         {project.title}
                     </h1>
 
+                    {/* Subject line: the same text that scrolls in the projects list */}
+                    <p className="mb-3 leading-snug text-black/70 text-lg md:text-[1.3vw]">
+                        {project.description}
+                    </p>
+
                     {/* Metadata */}
                     <div
                         className={`flex flex-wrap items-center gap-3 text-black text-xs md:text-[0.9vw]`}
