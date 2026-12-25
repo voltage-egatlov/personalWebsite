@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
@@ -18,9 +18,14 @@ const PDFViewer = dynamic(() => import("@/components/PDFViewer"), {
 
 interface ProjectContentProps {
     project: Project;
+    /** Extra content shown after the write-up */
+    children?: ReactNode;
 }
 
-export default function ProjectContent({ project }: ProjectContentProps) {
+export default function ProjectContent({
+    project,
+    children,
+}: ProjectContentProps) {
     const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
@@ -242,6 +247,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
                         {project.content}
                     </ReactMarkdown>
                 </div>
+                {children}
             </article>
         </main>
     );

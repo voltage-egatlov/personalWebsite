@@ -1,0 +1,21 @@
+{
+  "2026-12-04": {
+    "name": "Red D&D dice",
+    "image": "/images/inventory/dice.jpg"
+  },
+  "2026-12-06": {
+    "name": "HMT Pilot watch",
+    "image": "/images/inventory/hmt-pilot.jpg"
+  },
+  "2026-12-08": {
+    "name": "Vega 2 camera",
+    "image": "/images/inventory/vega-2.jpg"
+  },
+  "2026-12-10": {
+    "name": "Sony M-7 recorder",
+    "image": "/images/inventory/sony-m7.jpg"
+  },
+  "2026-12-26": {
+    "name": "ATH-M30x headphones"
+  }
+}

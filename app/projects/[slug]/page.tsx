@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/projects/loader";
+import InventoryStats from "@/components/projects/InventoryStats";
 import ProjectContent from "@/components/projects/ProjectContent";
 
 interface ProjectPageProps {
@@ -34,5 +35,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         notFound();
     }
 
-    return <ProjectContent project={project} />;
+    return (
+        <ProjectContent project={project}>
+            {slug === "7ejs-inventory" && <InventoryStats />}
+        </ProjectContent>
+    );
 }
