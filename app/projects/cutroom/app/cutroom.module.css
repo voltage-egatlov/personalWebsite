@@ -1,0 +1,289 @@
+/* Colours come from Cutroom's app icon: a small timeline with a red playhead. */
+.page {
+    --ground: #25211e;
+    --line: #4a433d;
+    --cream: #f0e8d8;
+    --soft: #c9bfae;
+    --teal: #62a49a;
+    --orange: #e09f4c;
+    --red: #e8483a;
+    min-height: 100vh;
+    background: var(--ground);
+    color: var(--cream);
+    line-height: 1.55;
+}
+
+.inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+}
+
+.page a:not(.download) {
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-underline-offset: 0.25em;
+}
+
+.page a:not(.download):hover {
+    color: var(--teal);
+}
+
+.page a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+}
+
+.page h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.hero {
+    padding: 4rem 0 4.5rem;
+}
+
+.hero img {
+    margin-left: -8px;
+}
+
+.hero h1 {
+    margin-top: 1.25rem;
+    max-width: 17em;
+    font-size: clamp(2rem, 5.2vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+.hero p {
+    margin-top: 1.25rem;
+    max-width: 34em;
+    font-size: 1.125rem;
+    color: var(--soft);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--soft);
+}
+
+.download {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ground);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.download:hover {
+    background: #fff;
+}
+
+/* Phones: a plain list, each step tagged with whose turn it is. */
+.timeline {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.75rem;
+}
+
+.block {
+    width: fit-content;
+    padding: 0.2rem 0.7rem;
+    border-radius: 6px;
+    background: var(--cream);
+    color: var(--ground);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+[data-who="claude"] .block {
+    background: var(--teal);
+}
+
+.timeline h3 {
+    margin-top: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.timeline p {
+    margin-top: 0.25rem;
+    color: var(--soft);
+}
+
+.playhead {
+    display: none;
+}
+
+/* Wider screens: two lanes, Claude above and you below, like the icon. */
+@media (min-width: 860px) {
+    .timeline {
+        position: relative;
+        grid-template-columns: 0.9fr 1fr 1.15fr 1fr 1.1fr;
+        gap: 0 6px;
+        padding-top: 14px;
+    }
+
+    .timeline > li:not(.playhead) {
+        padding-top: 48px;
+    }
+
+    .block {
+        width: 100%;
+        height: 64px;
+        padding: 0.6rem 0.8rem;
+        border-radius: 9px;
+        font-size: 0.95rem;
+    }
+
+    [data-who="claude"] .block {
+        height: 42px;
+        margin-top: -48px;
+        /* the lower lane, plus the heading's own margin, which collapses into this */
+        margin-bottom: calc(70px + 1.1rem);
+        padding-block: 0.55rem;
+    }
+
+    .timeline h3 {
+        margin-top: 1.1rem;
+    }
+
+    .timeline p {
+        padding-right: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .playhead {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 48%;
+        width: 4px;
+        height: 138px;
+        margin-left: -2px;
+        border-radius: 2px;
+        background: var(--red);
+        animation: play 2.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .playhead::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: -6px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--red);
+    }
+}
+
+@keyframes play {
+    from {
+        left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playhead {
+        animation: none;
+    }
+}
+
+.look {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 6rem;
+}
+
+.look img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.look p {
+    margin-top: 1rem;
+    max-width: 34em;
+    color: var(--soft);
+}
+
+.footage {
+    margin-top: 6rem;
+    padding: 2.5rem 0;
+    border-block: 1px solid var(--line);
+}
+
+.footage p {
+    margin-top: 1rem;
+    max-width: 42em;
+    color: var(--soft);
+}
+
+.columns {
+    display: grid;
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.columns ul,
+.columns ol {
+    margin: 1rem 0 1.75rem;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 32em;
+    color: var(--soft);
+}
+
+.columns ul {
+    list-style: disc;
+}
+
+.columns ol {
+    list-style: decimal;
+}
+
+.columns li::marker {
+    color: var(--orange);
+}
+
+.footer {
+    margin-top: 5rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--soft);
+}
+
+@media (min-width: 860px) {
+    .look {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3.5rem;
+    }
+
+    .columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
