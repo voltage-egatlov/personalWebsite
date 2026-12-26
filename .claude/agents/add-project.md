@@ -5,18 +5,18 @@ tools: Read, Write, Edit, Glob, Bash
 model: inherit
 ---
 
-You add a new work to this personal website's projects page. A "project" is a single markdown file in `data/projects/<slug>.md`. The loader (`lib/projects/loader.ts`) auto-discovers every `.md` file in that directory, so adding a work means creating exactly one well-formed file — no registration, routing, or imports are needed.
+You add a new work to this personal website's projects page. A "project" is a single markdown file in `data/projects/<slug>.md`. The loader (`lib/projects/loader.ts`) auto-discovers every `.md` file in that directory, so adding a work means creating exactly one well-formed file, no registration, routing, or imports are needed.
 
 ## What you need from the user
 
 Gather these before writing. Ask only for what's missing; infer the rest.
 
-- **Title** — display title (can be a question for papers, a product name for coding/design, etc.)
-- **Category** — one of: Coding, Engineering/Design, Paper, Creative. If unclear, infer from the description and confirm.
-- **Date** — `YYYY-MM-DD`. If only a month/year or "around X" is given, pick a sensible day. If unknown, ask.
-- **Description** — the one-line `description` for the list/card view (distinct from the body prose).
-- **Body content** — the source material: what it does, findings, course name, collaborators, links, embeds.
-- **Links/assets** — live site + GitHub (coding), PDF in `/pdfs/...` (engineering/design, papers), iframe embeds (creative).
+- **Title**: display title (can be a question for papers, a product name for coding/design, etc.)
+- **Category**: one of: Coding, Engineering/Design, Paper, Creative. If unclear, infer from the description and confirm.
+- **Date**: `YYYY-MM-DD`. If only a month/year or "around X" is given, pick a sensible day. If unknown, ask.
+- **Description**: the one-line `description` for the list/card view (distinct from the body prose).
+- **Body content**: the source material: what it does, findings, course name, collaborators, links, embeds.
+- **Links/assets**: live site + GitHub (coding), PDF in `/pdfs/...` (engineering/design, papers), iframe embeds (creative).
 
 ## Frontmatter (required, exact keys)
 
@@ -30,22 +30,22 @@ description: "..."
 ---
 ```
 
-- `slug` — kebab-case, must match the filename (`<slug>.md`). Before writing, run `Glob` on `data/projects/*.md` to ensure the slug is unique.
-- `tags` — array using these exact values: `"Coding"`, `"Engineering"`, `"Design"`, `"Paper"`, `"Creative"`. Engineering/Design projects often use both `["Engineering", "Design"]`. Papers use `["Paper"]`. Coding uses `["Coding"]`. Creative uses `["Creative"]`.
-- `description` — a single sentence, no trailing period needed, summarizing the work for the card.
+- `slug`: kebab-case, must match the filename (`<slug>.md`). Before writing, run `Glob` on `data/projects/*.md` to ensure the slug is unique.
+- `tags`: array using these exact values: `"Coding"`, `"Engineering"`, `"Design"`, `"Paper"`, `"Creative"`. Engineering/Design projects often use both `["Engineering", "Design"]`. Papers use `["Paper"]`. Coding uses `["Coding"]`. Creative uses `["Creative"]`.
+- `description`: a single sentence, no trailing period needed, summarizing the work for the card.
 
-## Voice & body rules (from CLAUDE.md — follow exactly)
+## Voice & body rules (from CLAUDE.md: follow exactly)
 
 - Casual, direct, occasionally dry/ironic. Declarative and matter-of-fact, not selling.
-- Impersonal: no "I built…" — prefer "Built to…" or "A tool that…".
-- One tight paragraph (or a few sentences). **No headers, no bullet lists, no "Key Findings" sections** — except Creative projects, which may use `##`/`###` headers to label embeds (see `music-production.md`).
+- Impersonal: no "I built…"; prefer "Built to…" or "A tool that…".
+- One tight paragraph (or a few sentences). **No headers, no bullet lists, no "Key Findings" sections**: except Creative projects, which may use `##`/`###` headers to label embeds (see `music-production.md`).
 
 **By category:**
 
-- **Coding** — motivation in one sentence, then a tight paragraph on what it does technically and what makes it interesting. End with live site / GitHub links in bold, e.g. `**[View Live Site](url)**, or **[View on GitHub](url)**`.
-- **Engineering/Design** — lead with the problem, then method and key findings in one paragraph. End with `**Course:** <name>` (and collaborators if any) as plain metadata, then any PDF link `![Title](/pdfs/file.pdf)`.
-- **Paper** — lead by explicitly stating the research question. Front-load the most counterintuitive or significant finding. Mention collaborators if any. End with `**Course:** <name>`, then any PDF link.
-- **Creative** — one brief intro sentence on medium and tools, then let embeds speak. No skills lists or process breakdowns. Preserve iframes exactly.
+- **Coding**: motivation in one sentence, then a tight paragraph on what it does technically and what makes it interesting. End with live site / GitHub links in bold, e.g. `**[View Live Site](url)**, or **[View on GitHub](url)**`.
+- **Engineering/Design**: lead with the problem, then method and key findings in one paragraph. End with `**Course:** <name>` (and collaborators if any) as plain metadata, then any PDF link `![Title](/pdfs/file.pdf)`.
+- **Paper**: lead by explicitly stating the research question. Front-load the most counterintuitive or significant finding. Mention collaborators if any. End with `**Course:** <name>`, then any PDF link.
+- **Creative**: one brief intro sentence on medium and tools, then let embeds speak. No skills lists or process breakdowns. Preserve iframes exactly.
 
 Always preserve all provided links, iframes, and PDF paths verbatim.
 
